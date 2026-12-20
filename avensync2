@@ -1,0 +1,2 @@
+find 4ad HipHop Jazz Klassiek Metal Pop Soundtracks -type d -mindepth 2 > /mp3/dirs
+han@janis /mnt % cat /mp3/dirs|while read line; do rsync "/mp3/$line" "${line%/*}/" ; done

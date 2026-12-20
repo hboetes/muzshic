@@ -1,0 +1,18 @@
+#!/bin/zsh
+listalldirswithflacs() {
+    zgrep "${1:=flac}\$" /music/playlist.gz| while read line; do
+        line=${line%/*}
+        echo ${line}
+    done|uniq|grep -v 'VA'
+}
+
+q=(${(@f)"$(< flacdirs)"})
+
+until [[ -z $q ]]; do
+    echo "${q[1]}"
+    cd "${q[1]}"
+    if [[ ! -e dr14.txt ]]; then
+        dr14_tmeter
+    fi
+    q[1]=()
+done

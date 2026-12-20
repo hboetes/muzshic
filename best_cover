@@ -1,0 +1,31 @@
+#!/bin/zsh
+swaymsg 'for_window [instance="feh"] floating disable'
+swaymsg 'no_focus [instance="feh"]'
+
+find . -name 'cover.jpg.toosmall' | while read dir; do
+    (
+        cd "${dir%/cover.jpg.toosmall}"
+        pwd
+        if [[ -e cover.jpg ]]; then
+            # feh -D 1 cover.jpg.toosmall cover.jpg
+            feh -w cover.jpg.toosmall cover.jpg &
+            swaymsg focus floating
+            echo -n 'Like the big one? [y/N]'
+            read -sk1 a
+            echo
+            pkill -u $USER feh
+            case $a in
+                y|Y)
+                    rm cover.jpg.toosmall
+                    ;;
+                n|N|*)
+                    rm cover.jpg
+                    mv cover.jpg.toosmall cover.jpg
+                    ;;
+            esac
+        else
+            mv cover.jpg.toosmall cover.jpg
+        fi
+    )
+done
+swaymsg 'for_window [instance="feh"] floating enable'

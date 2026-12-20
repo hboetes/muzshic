@@ -1,0 +1,10 @@
+#!/bin/zsh
+for i in */*(/); do
+    (
+        cd "$i"
+        if grep -q coverarthq shazam.txt; then
+            rm cover.jpg
+            wget -O cover.jpg $(awk -F \" '/coverarthq/ {print $4}' shazam.txt)
+        fi
+    )
+done

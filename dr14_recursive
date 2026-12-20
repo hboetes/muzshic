@@ -1,0 +1,13 @@
+#!/bin/zsh
+setopt extendedglob nullglob
+
+for dir in **/*(/); do
+    flacs=($dir/*.flac(N))
+    (( ${#flacs} == 0 )) && continue   # no flac → skip
+
+    drfiles=($dir/dr14*.txt(N))
+    (( ${#drfiles} > 0 )) && continue  # already has dr14 → skip
+
+    echo "Running in: $dir"
+    dr14_tmeter -1 $dir
+done

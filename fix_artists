@@ -1,0 +1,21 @@
+#!/usr/local/bin/zsh
+for dir in /music/Klassiek/*(/); do
+    cd "$dir"
+    echo "$dir"
+    artist="${dir##*/}"
+    if [[ "$artist" == VA ]]; then
+        continue
+    fi
+    if [[ "$artist" == Coronation* ]]; then
+        continue
+    fi
+    for i in */*.flac; do
+        fartist=$(metaflac --show-tag=artist "$i")
+        fartist="${fartist##*=}"
+        if [[ $fartist != $artist ]];then
+            echo "artist is $fartist, should be $artist for file: $i"
+            metaflac --remove-tag="artist" "$i"
+            metaflac --set-tag="artist=$artist" "$i"
+        fi
+    done
+done

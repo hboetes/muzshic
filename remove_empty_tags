@@ -1,0 +1,6 @@
+#!/bin/zsh
+printf "metaflac"
+for i in $(metaflac --export-tags-to=- *01* |awk -F'=' '/=$/ {print $1}'|grep -v lyrics); do
+    printf " --remove-tag=$i"
+done
+echo

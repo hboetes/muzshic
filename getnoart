@@ -1,0 +1,11 @@
+#!/bin/zsh
+cat noart|while read line; do
+    # line=${line%/}
+    # bum=${line##*/}
+    # art=${line%/*}
+    # art=${art##*/}
+    # echo "artist: $art album: $bum"
+    # sacad "$art" "$bum" 600 "$line/cover.jpg"
+    echo $line
+    feh "$line/cover.jpg"
+done

@@ -1,0 +1,3 @@
+metaflac --remove-tag=date *c
+metaflac --set-tag=date=1998 *c
+metaflac --show-tag=date *c

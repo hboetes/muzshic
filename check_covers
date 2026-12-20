@@ -1,0 +1,29 @@
+#!/bin/zsh
+cat covers_by_size|grep -v Klassiek|cut -c 73- |while read line; do
+    feh "$line" || continue
+    echo 'try to replace?'
+    read -sk1 r
+    case $r in
+        r)
+            mv "$line" "$line.orig"
+            (
+                cd "${line%/*}"
+                pwd
+                coverart
+            )
+            echo "keep the new one?"
+            read -sk1 r
+            case $r in
+                k)
+                    rm "$line.orig"
+                    ;;
+                *)
+                    mv "$line.orig" "$line"
+                    ;;
+            esac
+        ;;
+        *)
+            :
+            ;;
+    esac
+done
